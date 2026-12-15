@@ -1,40 +1,32 @@
 package ex3;
 
 public class Expression {
-
-	private char op;
-
-	private Expression left;
-
-	private Expression right;
-
-	private int constant;
+	private final Evaluatable expression;
 
 	public Expression(int constant) {
-		this.op = 'c';
-		this.constant = constant;
+		this.expression = new Constant(constant);
 	}
 
 	public Expression(char op, Expression left, Expression right) {
-		this.op = op;
-		this.left = left;
-		this.right = right;
+		switch (op) {
+			case '+':
+				this.expression = new Addition(left, right);
+				break;
+			case '-':
+				this.expression = new Subtraction(left, right);
+				break;
+			case '*':
+				this.expression = new Multiplication(left, right);
+				break;
+			case '/':
+				this.expression = new Division(left, right);
+				break;
+			default:
+				throw new IllegalArgumentException("Unsupported operator: " + op);
+		}
 	}
 
 	public int evaluate() {
-		switch (op) {
-		case 'c':
-			return constant;
-		case '+':
-			return left.evaluate() + right.evaluate();
-		case '-':
-			return left.evaluate() - right.evaluate();
-		case '*':
-			return left.evaluate() * right.evaluate();
-		case '/':
-			return left.evaluate() / right.evaluate();
-		default:
-			throw new IllegalStateException();
-		}
+		return expression.evaluate();
 	}
 }
